@@ -50,7 +50,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-            A passionate web developer crafting beautiful, functional, and user-centered digital experiences
+I'm a web developer who builds clean, useful, and easy-to-use websites.
           </motion.p>
           
           <motion.div 

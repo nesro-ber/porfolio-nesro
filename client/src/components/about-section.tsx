@@ -18,7 +18,7 @@ export default function AboutSection() {
           >
             <h2 className="text-4xl md:text-5xl font-bold mb-6">About Me</h2>
             <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-              I'm a web developer with a passion for creating innovative solutions that solve real-world problems
+              About
             </p>
           </motion.div>
           
@@ -40,12 +40,9 @@ export default function AboutSection() {
               animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
               transition={{ duration: 0.8, delay: 0.4 }}
             >
-              <h3 className="text-2xl font-semibold mb-6">My Journey</h3>
-              <p className="text-muted-foreground mb-6 leading-relaxed">
-                With over 5 years of experience in web development, I specialize in creating modern, responsive applications using cutting-edge technologies. My journey began with a curiosity for how things work on the web, and it has evolved into a passion for crafting exceptional user experiences.
-              </p>
+              <h3 className="text-2xl font-semibold mb-6">About</h3>
               <p className="text-muted-foreground leading-relaxed">
-                I believe in writing clean, maintainable code and staying up-to-date with the latest industry trends. When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or mentoring aspiring developers.
+                I'm a computer science student at USTHB with a passion for web development and building useful, modern applications.
               </p>
             </motion.div>
           </div>

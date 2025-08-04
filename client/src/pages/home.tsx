@@ -14,11 +14,11 @@ export default function Home() {
     
     const metaDescription = document.querySelector('meta[name="description"]');
     if (metaDescription) {
-      metaDescription.setAttribute('content', 'Passionate web developer creating beautiful, functional, and user-centered digital experiences. Specializing in React, Node.js, and modern web technologies.');
+      metaDescription.setAttribute('content', 'Web developer who builds clean, useful, and easy-to-use websites. Computer science student at USTHB specializing in modern web technologies.');
     } else {
       const meta = document.createElement('meta');
       meta.name = 'description';
-      meta.content = 'Passionate web developer creating beautiful, functional, and user-centered digital experiences. Specializing in React, Node.js, and modern web technologies.';
+      meta.content = 'Web developer who builds clean, useful, and easy-to-use websites. Computer science student at USTHB specializing in modern web technologies.';
       document.getElementsByTagName('head')[0].appendChild(meta);
     }
   }, []);
