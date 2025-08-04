@@ -10,17 +10,14 @@ export default function SkillsSection() {
 
   const skills = [
     { icon: SiReact, name: "React", delay: 0 },
-    { icon: SiVuedotjs, name: "Vue.js", delay: 0.1 },
-    { icon: SiJavascript, name: "JavaScript", delay: 0.2 },
-    { icon: SiNodedotjs, name: "Node.js", delay: 0.3 },
-    { icon: SiPython, name: "Python", delay: 0.4 },
-    { icon: SiMongodb, name: "MongoDB", delay: 0.5 },
-    { icon: SiAmazon, name: "AWS", delay: 0.6 },
-    { icon: SiDocker, name: "Docker", delay: 0.7 },
-    { icon: SiGit, name: "Git", delay: 0.8 },
-    { icon: SiSass, name: "Sass", delay: 0.9 },
-    { icon: Code, name: "React Native", delay: 1.0 },
-    { icon: SiFirebase, name: "Firebase", delay: 1.1 },
+    { icon: SiJavascript, name: "JavaScript", delay: 0.1 },
+    { icon: SiPython, name: "Python", delay: 0.2 },
+    { icon: SiFirebase, name: "Firebase", delay: 0.3 },
+    { icon: SiGit, name: "Git/GitHub", delay: 0.4 },
+    { icon: Code, name: "React Native", delay: 0.5 },
+    { icon: Code, name: "HTML/CSS", delay: 0.6 },
+    { icon: Code, name: "TypeScript", delay: 0.7 },
+    { icon: Code, name: "SQL", delay: 0.8 },
   ];
 
   const categories = [
