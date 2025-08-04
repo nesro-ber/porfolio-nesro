@@ -6,13 +6,6 @@ export default function AboutSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const stats = [
-    { number: "50+", label: "Projects Completed" },
-    { number: "5+", label: "Years Experience" },
-    { number: "30+", label: "Happy Clients" },
-    { number: "15+", label: "Technologies" },
-  ];
-
   return (
     <section id="about" className="py-20 bg-primary">
       <div className="container mx-auto px-6" ref={ref}>
@@ -51,24 +44,9 @@ export default function AboutSection() {
               <p className="text-muted-foreground mb-6 leading-relaxed">
                 With over 5 years of experience in web development, I specialize in creating modern, responsive applications using cutting-edge technologies. My journey began with a curiosity for how things work on the web, and it has evolved into a passion for crafting exceptional user experiences.
               </p>
-              <p className="text-muted-foreground mb-8 leading-relaxed">
+              <p className="text-muted-foreground leading-relaxed">
                 I believe in writing clean, maintainable code and staying up-to-date with the latest industry trends. When I'm not coding, you'll find me exploring new technologies, contributing to open-source projects, or mentoring aspiring developers.
               </p>
-              
-              <div className="grid grid-cols-2 gap-6">
-                {stats.map((stat, index) => (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                    transition={{ duration: 0.5, delay: 0.6 + index * 0.1 }}
-                    className="text-center"
-                  >
-                    <div className="text-3xl font-bold text-accent mb-2">{stat.number}</div>
-                    <div className="text-muted-foreground">{stat.label}</div>
-                  </motion.div>
-                ))}
-              </div>
             </motion.div>
           </div>
         </div>

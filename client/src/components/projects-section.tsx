@@ -12,34 +12,18 @@ export default function ProjectsSection() {
 
   const projects = [
     {
-      title: "E-Commerce Platform",
-      description: "A full-stack e-commerce solution with React, Node.js, and Stripe integration",
-      image: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["React", "Node.js", "MongoDB"],
+      title: "Pharma Digital",
+      description: "A comprehensive digital platform helping patients easily find and locate medications across different pharmacies",
+      image: "https://images.unsplash.com/photo-1576091160399-112ba8d25d1f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
+      technologies: ["React", "Firebase", "JavaScript"],
       githubUrl: "#",
       liveUrl: "#",
     },
     {
-      title: "Task Management App",
-      description: "A collaborative project management tool with real-time updates and team features",
-      image: "https://images.unsplash.com/photo-1611224923853-80b023f02d71?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["Vue.js", "Firebase", "Tailwind"],
-      githubUrl: "#",
-      liveUrl: "#",
-    },
-    {
-      title: "Analytics Dashboard",
-      description: "Real-time data visualization dashboard with interactive charts and insights",
-      image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["React", "D3.js", "Express"],
-      githubUrl: "#",
-      liveUrl: "#",
-    },
-    {
-      title: "Fitness Tracking App",
-      description: "Mobile-first PWA for fitness tracking with offline capabilities and data sync",
-      image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
-      technologies: ["React Native", "PWA", "SQLite"],
+      title: "Fitness City",
+      description: "Modern gym website showcasing services, membership plans, and facilities with responsive design",
+      image: "https://images.unsplash.com/photo-1534438327276-14e5300c3a48?ixlib=rb-4.0.3&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=800&h=400",
+      technologies: ["HTML/CSS", "JavaScript", "Tailwind CSS"],
       githubUrl: "#",
       liveUrl: "#",
     },
@@ -60,7 +44,7 @@ export default function ProjectsSection() {
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-2 gap-8 max-w-6xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
           {projects.map((project, index) => (
             <motion.div
               key={index}
