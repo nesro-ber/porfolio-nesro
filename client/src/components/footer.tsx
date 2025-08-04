@@ -12,7 +12,7 @@ export default function Footer() {
           className="flex flex-col md:flex-row justify-between items-center"
         >
           <div className="text-center md:text-left mb-4 md:mb-0">
-            <p className="text-muted-foreground">&copy; 2024 Naser. All rights reserved.</p>
+            <p className="text-muted-foreground">&copy; 2025 Naser. All rights reserved.</p>
           </div>
           <div className="flex space-x-6">
             <a href="#" className="text-muted-foreground hover:text-accent transition-colors">

@@ -9,15 +9,15 @@ export default function SkillsSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const skills = [
-    { icon: SiReact, name: "React", delay: 0 },
+    { icon: Code, name: "HTML/CSS", delay: 0 },
     { icon: SiJavascript, name: "JavaScript", delay: 0.1 },
     { icon: SiPython, name: "Python", delay: 0.2 },
-    { icon: SiFirebase, name: "Firebase", delay: 0.3 },
-    { icon: SiGit, name: "Git/GitHub", delay: 0.4 },
-    { icon: Code, name: "React Native", delay: 0.5 },
-    { icon: Code, name: "HTML/CSS", delay: 0.6 },
-    { icon: Code, name: "TypeScript", delay: 0.7 },
-    { icon: Code, name: "SQL", delay: 0.8 },
+    { icon: SiReact, name: "React", delay: 0.3 },
+    { icon: Code, name: "TypeScript", delay: 0.4 },
+    { icon: SiFirebase, name: "Firebase", delay: 0.5 },
+    { icon: Code, name: "SQL", delay: 0.6 },
+    { icon: SiGit, name: "Git/GitHub", delay: 0.7 },
+    { icon: Code, name: "React Native", delay: 0.8 },
   ];
 
   const categories = [
@@ -32,12 +32,6 @@ export default function SkillsSection() {
       title: "Backend Development", 
       description: "Building scalable APIs and server-side applications with robust architecture",
       delay: 0.2,
-    },
-    {
-      icon: Cloud,
-      title: "Cloud & DevOps",
-      description: "Deploying and managing applications with modern cloud infrastructure and CI/CD",
-      delay: 0.4,
     },
   ];
 
@@ -57,7 +51,7 @@ export default function SkillsSection() {
         </motion.div>
 
         <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-16">
+          <div className="grid grid-cols-3 md:grid-cols-5 lg:grid-cols-5 gap-6 mb-16">
             {skills.map((skill, index) => {
               const IconComponent = skill.icon;
               return (
@@ -75,7 +69,7 @@ export default function SkillsSection() {
             })}
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
             {categories.map((category, index) => {
               const IconComponent = category.icon;
               return (
