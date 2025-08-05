@@ -2,17 +2,20 @@ import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import LanguageToggle from "@/components/language-toggle";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("home");
+  const { language, setLanguage, t } = useLanguage();
 
   const navItems = [
-    { href: "#home", label: "Home" },
-    { href: "#about", label: "About" },
-    { href: "#projects", label: "Projects" },
-    { href: "#skills", label: "Skills" },
-    { href: "#contact", label: "Contact" },
+    { href: "#home", label: t("nav.home") },
+    { href: "#about", label: t("nav.about") },
+    { href: "#projects", label: t("nav.projects") },
+    { href: "#skills", label: t("nav.skills") },
+    { href: "#contact", label: t("nav.contact") },
   ];
 
   useEffect(() => {
@@ -62,32 +65,37 @@ export default function Navigation() {
           </motion.div>
 
           {/* Desktop Navigation */}
-          <div className="hidden md:flex space-x-8">
-            {navItems.map((item, index) => (
-              <motion.button
-                key={item.href}
-                initial={{ opacity: 0, y: -20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.1 * index }}
-                onClick={() => handleNavClick(item.href)}
-                className={`nav-link hover:text-accent transition-colors ${
-                  activeSection === item.href.slice(1) ? "text-accent" : ""
-                }`}
-              >
-                {item.label}
-              </motion.button>
-            ))}
+          <div className="hidden md:flex items-center space-x-6">
+            <div className="flex space-x-8">
+              {navItems.map((item, index) => (
+                <motion.button
+                  key={item.href}
+                  initial={{ opacity: 0, y: -20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.1 * index }}
+                  onClick={() => handleNavClick(item.href)}
+                  className={`nav-link hover:text-accent transition-colors ${
+                    activeSection === item.href.slice(1) ? "text-accent" : ""
+                  }`}
+                >
+                  {item.label}
+                </motion.button>
+              ))}
+            </div>
+            <LanguageToggle language={language} onLanguageChange={setLanguage} />
           </div>
 
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="md:hidden"
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-          >
-            {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+          {/* Mobile Menu Button and Language Toggle */}
+          <div className="md:hidden flex items-center space-x-2">
+            <LanguageToggle language={language} onLanguageChange={setLanguage} />
+            <Button
+              variant="ghost"
+              size="icon"
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </Button>
+          </div>
         </div>
 
         {/* Mobile Navigation */}

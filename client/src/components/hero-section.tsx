@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function HeroSection() {
+  const { t } = useLanguage();
+
   const handleScrollToProjects = () => {
     const target = document.querySelector("#projects");
     if (target) {
@@ -41,7 +44,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.2 }}
           >
-            Hi, I'm <span className="gradient-text">Naser</span>
+{t("hero.greeting")} <span className="gradient-text">Naser</span>
           </motion.h1>
           
           <motion.p 
@@ -50,7 +53,7 @@ export default function HeroSection() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4 }}
           >
-I'm a web developer who builds clean, useful, and easy-to-use websites.
+{t("hero.description")}
           </motion.p>
           
           <motion.div 
@@ -63,14 +66,14 @@ I'm a web developer who builds clean, useful, and easy-to-use websites.
               onClick={handleScrollToProjects}
               className="bg-accent hover:bg-accent/90 text-white px-8 py-3 text-lg transition-all duration-300 hover:scale-105"
             >
-              View My Work
+{t("hero.cta.work")}
             </Button>
             <Button 
               variant="outline"
               onClick={handleScrollToContact}
               className="border-accent text-accent hover:bg-accent hover:text-white px-8 py-3 text-lg transition-all duration-300"
             >
-              Get In Touch
+{t("hero.cta.contact")}
             </Button>
           </motion.div>
         </motion.div>

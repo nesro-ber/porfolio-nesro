@@ -53,6 +53,18 @@
     border: 1px solid hsla(217, 91%, 60%, 0.1);
   }
 
+  .glass-card {
+    background: hsla(215, 27.9%, 16.9%, 0.3);
+    backdrop-filter: blur(10px);
+    border: 1px solid hsla(217, 91%, 60%, 0.1);
+    transition: all 0.3s ease;
+  }
+
+  .glass-card:hover {
+    background: hsla(215, 27.9%, 16.9%, 0.4);
+    border: 1px solid hsla(217, 91%, 60%, 0.2);
+  }
+
   .nav-link {
     position: relative;
     transition: all 0.3s ease;

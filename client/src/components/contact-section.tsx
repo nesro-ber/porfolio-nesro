@@ -1,248 +1,240 @@
+import { useState } from "react";
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef, useState } from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
-import { Mail, Phone, MapPin, Send, Github, Linkedin, Twitter, Instagram } from "lucide-react";
+import { Mail, Phone, MapPin, Github, Linkedin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { useLanguage } from "@/hooks/use-language";
 import { useToast } from "@/hooks/use-toast";
 
-const contactFormSchema = z.object({
-  name: z.string().min(2, "Name must be at least 2 characters"),
-  email: z.string().email("Please enter a valid email address"),
-  subject: z.string().min(5, "Subject must be at least 5 characters"),
-  message: z.string().min(10, "Message must be at least 10 characters"),
-});
-
-type ContactFormData = z.infer<typeof contactFormSchema>;
-
 export default function ContactSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
   const { toast } = useToast();
-  
-  const form = useForm<ContactFormData>({
-    resolver: zodResolver(contactFormSchema),
-    defaultValues: {
-      name: "",
-      email: "",
-      subject: "",
-      message: "",
-    },
-  });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
-
-  const onSubmit = async (data: ContactFormData) => {
-    setIsSubmitting(true);
-    
-    // Simulate form submission
-    setTimeout(() => {
-      toast({
-        title: "Message received!",
-        description: "Thank you for reaching out. Please contact me directly via email or phone for immediate response.",
-      });
-      form.reset();
-      setIsSubmitting(false);
-    }, 1000);
-  };
 
   const contactInfo = [
     {
       icon: Mail,
-      title: "Email",
+      label: t("contact.email"),
       value: "nesro.ber07@gmail.com",
+      href: "mailto:nesro.ber07@gmail.com",
+      color: "text-blue-500"
     },
     {
       icon: Phone,
-      title: "Phone",
+      label: t("contact.phone"),
       value: "+213799058870",
+      href: "tel:+213799058870",
+      color: "text-green-500"
     },
     {
       icon: MapPin,
-      title: "Location",
+      label: t("contact.location"),
       value: "Algiers, Algeria",
-    },
+      href: "#",
+      color: "text-red-500"
+    }
   ];
 
   const socialLinks = [
-    { icon: Github, href: "#", label: "GitHub" },
-    { icon: Linkedin, href: "#", label: "LinkedIn" },
-    { icon: Twitter, href: "#", label: "Twitter" },
-    { icon: Instagram, href: "#", label: "Instagram" },
+    {
+      icon: Github,
+      name: "GitHub",
+      href: "https://github.com/nesro-ber",
+      color: "text-gray-600 hover:text-gray-900"
+    },
+    {
+      icon: Linkedin,
+      name: "LinkedIn",
+      href: "#",
+      color: "text-blue-600 hover:text-blue-700"
+    }
   ];
 
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    
+    // Simulate form submission
+    await new Promise(resolve => setTimeout(resolve, 1000));
+    
+    toast({
+      title: "Message sent!",
+      description: "Thank you for your message. I'll get back to you soon.",
+    });
+    
+    setIsSubmitting(false);
+    (e.target as HTMLFormElement).reset();
+  };
+
   return (
-    <section id="contact" className="py-20 bg-secondary">
-      <div className="container mx-auto px-6" ref={ref}>
+    <section id="contact" className="py-20">
+      <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Get In Touch</h2>
+          <div className="inline-flex items-center gap-2 bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium mb-4">
+            Contact
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            {t("contact.title")}
+          </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            Have a project in mind or want to collaborate? I'd love to hear from you!
+            {t("contact.subtitle")}
           </p>
         </motion.div>
 
-        <div className="max-w-4xl mx-auto">
-          <div className="grid md:grid-cols-2 gap-12">
-            {/* Contact Info */}
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-            >
-              <h3 className="text-2xl font-semibold mb-8">Let's Connect</h3>
-              
+        <div className="grid lg:grid-cols-2 gap-12 max-w-6xl mx-auto">
+          {/* Contact Information */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+            className="space-y-8"
+          >
+            <div>
+              <h3 className="text-2xl font-bold mb-6">{t("contact.connect")}</h3>
               <div className="space-y-6">
-                {contactInfo.map((info, index) => {
-                  const IconComponent = info.icon;
-                  return (
-                    <motion.div
-                      key={index}
-                      initial={{ opacity: 0, y: 20 }}
-                      animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                      transition={{ duration: 0.5, delay: 0.4 + index * 0.1 }}
-                      className="flex items-center space-x-4"
-                    >
-                      <div className="w-12 h-12 bg-accent/20 rounded-full flex items-center justify-center">
-                        <IconComponent className="w-5 h-5 text-accent" />
-                      </div>
-                      <div>
-                        <h4 className="font-medium">{info.title}</h4>
-                        <p className="text-muted-foreground">{info.value}</p>
-                      </div>
-                    </motion.div>
-                  );
-                })}
-              </div>
-
-              <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-                transition={{ duration: 0.5, delay: 0.8 }}
-                className="flex space-x-4 mt-8"
-              >
-                {socialLinks.map((social, index) => {
-                  const IconComponent = social.icon;
-                  return (
-                    <Button
-                      key={index}
-                      variant="ghost"
-                      size="icon"
-                      className="w-12 h-12 bg-accent/20 hover:bg-accent hover:text-white transition-all duration-300"
-                      asChild
-                    >
-                      <a href={social.href} target="_blank" rel="noopener noreferrer" aria-label={social.label}>
-                        <IconComponent className="w-5 h-5" />
-                      </a>
-                    </Button>
-                  );
-                })}
-              </motion.div>
-            </motion.div>
-
-            {/* Contact Form */}
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              animate={isInView ? { opacity: 1, x: 0 } : { opacity: 0, x: 50 }}
-              transition={{ duration: 0.8, delay: 0.4 }}
-            >
-              <Form {...form}>
-                <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-                  <FormField
-                    control={form.control}
-                    name="name"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Full Name</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="Your Name" 
-                            className="bg-primary border-muted-foreground/20 focus:border-accent" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="email"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Email Address</FormLabel>
-                        <FormControl>
-                          <Input 
-                            type="email"
-                            placeholder="your.email@example.com" 
-                            className="bg-primary border-muted-foreground/20 focus:border-accent" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="subject"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Subject</FormLabel>
-                        <FormControl>
-                          <Input 
-                            placeholder="Project Discussion" 
-                            className="bg-primary border-muted-foreground/20 focus:border-accent" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <FormField
-                    control={form.control}
-                    name="message"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Message</FormLabel>
-                        <FormControl>
-                          <Textarea 
-                            rows={5}
-                            placeholder="Tell me about your project..." 
-                            className="bg-primary border-muted-foreground/20 focus:border-accent resize-none" 
-                            {...field} 
-                          />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
-                  
-                  <Button 
-                    type="submit" 
-                    disabled={isSubmitting}
-                    className="w-full bg-accent hover:bg-accent/90 text-white transition-all duration-300 hover:scale-105"
+                {contactInfo.map((item, index) => (
+                  <motion.div
+                    key={item.label}
+                    initial={{ opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.5, delay: index * 0.1 }}
+                    viewport={{ once: true }}
+                    className="flex items-center space-x-4 p-4 glass-card rounded-lg hover:shadow-md transition-all"
                   >
-                    {isSubmitting ? "Sending..." : "Send Message"}
-                    <Send className="w-4 h-4 ml-2" />
+                    <div className={`w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center`}>
+                      <item.icon className={`w-6 h-6 ${item.color}`} />
+                    </div>
+                    <div>
+                      <p className="font-medium text-sm text-muted-foreground">{item.label}</p>
+                      <a 
+                        href={item.href}
+                        className="text-lg font-semibold hover:text-accent transition-colors"
+                      >
+                        {item.value}
+                      </a>
+                    </div>
+                  </motion.div>
+                ))}
+              </div>
+            </div>
+
+            {/* Social Links */}
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.4 }}
+              viewport={{ once: true }}
+            >
+              <h4 className="text-lg font-semibold mb-4">Follow Me</h4>
+              <div className="flex space-x-4">
+                {socialLinks.map((social) => (
+                  <motion.a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    whileHover={{ scale: 1.1 }}
+                    whileTap={{ scale: 0.95 }}
+                    className={`w-12 h-12 rounded-full bg-accent/10 flex items-center justify-center ${social.color} transition-all duration-300 hover:shadow-lg`}
+                  >
+                    <social.icon className="w-6 h-6" />
+                  </motion.a>
+                ))}
+              </div>
+            </motion.div>
+          </motion.div>
+
+          {/* Contact Form */}
+          <motion.div
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            transition={{ duration: 0.8 }}
+            viewport={{ once: true }}
+          >
+            <Card className="glass-card">
+              <CardHeader>
+                <CardTitle className="text-2xl">Send a Message</CardTitle>
+                <CardDescription>
+                  Fill out the form below and I'll get back to you as soon as possible.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  <div className="grid md:grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                      <Label htmlFor="name">{t("contact.form.name")}</Label>
+                      <Input
+                        id="name"
+                        name="name"
+                        placeholder={t("contact.form.name.placeholder")}
+                        required
+                        className="bg-background/50"
+                      />
+                    </div>
+                    <div className="space-y-2">
+                      <Label htmlFor="email">{t("contact.form.email")}</Label>
+                      <Input
+                        id="email"
+                        name="email"
+                        type="email"
+                        placeholder={t("contact.form.email.placeholder")}
+                        required
+                        className="bg-background/50"
+                      />
+                    </div>
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="subject">{t("contact.form.subject")}</Label>
+                    <Input
+                      id="subject"
+                      name="subject"
+                      placeholder={t("contact.form.subject.placeholder")}
+                      required
+                      className="bg-background/50"
+                    />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="message">{t("contact.form.message")}</Label>
+                    <Textarea
+                      id="message"
+                      name="message"
+                      placeholder={t("contact.form.message.placeholder")}
+                      required
+                      rows={5}
+                      className="bg-background/50 resize-none"
+                    />
+                  </div>
+                  <Button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full bg-accent hover:bg-accent/90 text-white"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin mr-2" />
+                        {t("contact.form.sending")}
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4 mr-2" />
+                        {t("contact.form.submit")}
+                      </>
+                    )}
                   </Button>
                 </form>
-              </Form>
-            </motion.div>
-          </div>
+              </CardContent>
+            </Card>
+          </motion.div>
         </div>
       </div>
     </section>

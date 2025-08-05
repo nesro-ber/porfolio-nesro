@@ -1,106 +1,132 @@
 import { motion } from "framer-motion";
-import { useInView } from "framer-motion";
-import { useRef } from "react";
-import { Code, Server, Cloud } from "lucide-react";
-import { SiReact, SiJavascript, SiPython, SiFirebase, SiGit, SiTailwindcss, SiTypescript, SiHtml5, SiCss3 } from "react-icons/si";
+import { Code, Database, Smartphone, Globe, Palette, Zap } from "lucide-react";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/hooks/use-language";
 
 export default function SkillsSection() {
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
+  const { t } = useLanguage();
 
-  const skills = [
-    { icon: SiHtml5, name: "HTML", color: "#E34F26", delay: 0 },
-    { icon: SiCss3, name: "CSS", color: "#1572B6", delay: 0.1 },
-    { icon: SiJavascript, name: "JavaScript", color: "#F7DF1E", delay: 0.2 },
-    { icon: SiPython, name: "Python", color: "#3776AB", delay: 0.3 },
-    { icon: SiReact, name: "React", color: "#61DAFB", delay: 0.4 },
-    { icon: SiTypescript, name: "TypeScript", color: "#3178C6", delay: 0.5 },
-    { icon: SiTailwindcss, name: "Tailwind CSS", color: "#06B6D4", delay: 0.6 },
-    { icon: SiFirebase, name: "Firebase", color: "#FFCA28", delay: 0.7 },
-    { icon: Code, name: "SQL", color: "#336791", delay: 0.8 },
-    { icon: SiGit, name: "Git/GitHub", color: "#F05032", delay: 0.9 },
-    { icon: Code, name: "React Native", color: "#61DAFB", delay: 1.0 },
-  ];
+  const frontendSkills = ["HTML/CSS", "JavaScript", "React", "TypeScript"];
+  const backendSkills = ["Python", "Firebase", "SQL", "Git/GitHub"];
+  const mobileSkills = ["React Native"];
 
-  const categories = [
+  const skillCategories = [
     {
       icon: Code,
-      title: "Frontend Development",
-      description: "Creating responsive, interactive user interfaces with modern frameworks and best practices",
-      delay: 0,
+      title: t("skills.frontend"),
+      description: t("skills.frontend.desc"),
+      skills: frontendSkills,
+      color: "text-blue-500"
     },
     {
-      icon: Server,
-      title: "Backend Development", 
-      description: "Building scalable APIs and server-side applications with robust architecture",
-      delay: 0.2,
-    },
+      icon: Database,
+      title: t("skills.backend"),
+      description: t("skills.backend.desc"),
+      skills: backendSkills,
+      color: "text-green-500"
+    }
   ];
 
   return (
-    <section id="skills" className="py-20 bg-primary">
-      <div className="container mx-auto px-6" ref={ref}>
+    <section id="skills" className="py-20 bg-muted/20">
+      <div className="container mx-auto px-6">
         <motion.div
           initial={{ opacity: 0, y: 50 }}
-          animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
+          whileInView={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8 }}
+          viewport={{ once: true }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold mb-6">Skills & Technologies</h2>
+          <div className="inline-flex items-center gap-2 bg-accent/10 text-accent px-4 py-2 rounded-full text-sm font-medium mb-4">
+            Skills
+          </div>
+          <h2 className="text-4xl md:text-5xl font-bold mb-6">
+            {t("skills.title")}
+          </h2>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto">
-            The tools and technologies I use to bring ideas to life
+            {t("skills.subtitle")}
           </p>
         </motion.div>
 
-        <div className="max-w-6xl mx-auto">
-          <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-6 mb-16">
-            {skills.map((skill, index) => {
-              const IconComponent = skill.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 50, scale: 0.8 }}
-                  animate={isInView ? { opacity: 1, y: 0, scale: 1 } : { opacity: 0, y: 50, scale: 0.8 }}
-                  transition={{ duration: 0.5, delay: skill.delay }}
-                  whileHover={{ scale: 1.1, y: -10 }}
-                  className="skill-badge glass-effect p-4 rounded-xl text-center cursor-pointer border border-accent/20 hover:border-accent/50 transition-all duration-300"
-                >
-                  <motion.div
-                    whileHover={{ rotateY: 360 }}
-                    transition={{ duration: 0.6 }}
-                  >
-                    <IconComponent 
-                      className="w-10 h-10 mb-3 mx-auto transition-colors duration-300" 
-                      style={{ color: skill.color }}
-                    />
-                  </motion.div>
-                  <h4 className="font-medium text-sm">{skill.name}</h4>
-                </motion.div>
-              );
-            })}
-          </div>
-
-          <div className="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-            {categories.map((category, index) => {
-              const IconComponent = category.icon;
-              return (
-                <motion.div
-                  key={index}
-                  initial={{ opacity: 0, y: 50 }}
-                  animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 50 }}
-                  transition={{ duration: 0.8, delay: category.delay }}
-                  className="text-center"
-                >
-                  <div className="w-16 h-16 bg-accent/20 rounded-full flex items-center justify-center mx-auto mb-4">
-                    <IconComponent className="w-8 h-8 text-accent" />
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          {skillCategories.map((category, index) => (
+            <motion.div
+              key={category.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: index * 0.2 }}
+              viewport={{ once: true }}
+            >
+              <Card className="glass-card h-full hover:shadow-xl transition-all duration-300">
+                <CardHeader className="text-center">
+                  <div className={`w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4`}>
+                    <category.icon className={`w-8 h-8 ${category.color}`} />
                   </div>
-                  <h3 className="text-xl font-semibold mb-3">{category.title}</h3>
-                  <p className="text-muted-foreground">{category.description}</p>
-                </motion.div>
-              );
-            })}
-          </div>
+                  <CardTitle className="text-2xl">{category.title}</CardTitle>
+                  <CardDescription className="text-base">
+                    {category.description}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-2 justify-center">
+                    {category.skills.map((skill, skillIndex) => (
+                      <motion.div
+                        key={skill}
+                        initial={{ opacity: 0, scale: 0.8 }}
+                        whileInView={{ opacity: 1, scale: 1 }}
+                        transition={{ duration: 0.5, delay: index * 0.2 + skillIndex * 0.1 }}
+                        viewport={{ once: true }}
+                      >
+                        <Badge variant="outline" className="text-sm py-1 px-3 border-accent/20 hover:border-accent hover:bg-accent/10 transition-colors">
+                          {skill}
+                        </Badge>
+                      </motion.div>
+                    ))}
+                  </div>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
         </div>
+
+        {/* Mobile Skills */}
+        <motion.div
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, delay: 0.4 }}
+          viewport={{ once: true }}
+          className="max-w-2xl mx-auto"
+        >
+          <Card className="glass-card hover:shadow-xl transition-all duration-300">
+            <CardHeader className="text-center">
+              <div className="w-16 h-16 rounded-full bg-accent/10 flex items-center justify-center mx-auto mb-4">
+                <Smartphone className="w-8 h-8 text-purple-500" />
+              </div>
+              <CardTitle className="text-2xl">Mobile Development</CardTitle>
+              <CardDescription className="text-base">
+                Building cross-platform mobile applications with modern frameworks
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="flex flex-wrap gap-2 justify-center">
+                {mobileSkills.map((skill, skillIndex) => (
+                  <motion.div
+                    key={skill}
+                    initial={{ opacity: 0, scale: 0.8 }}
+                    whileInView={{ opacity: 1, scale: 1 }}
+                    transition={{ duration: 0.5, delay: 0.6 + skillIndex * 0.1 }}
+                    viewport={{ once: true }}
+                  >
+                    <Badge variant="outline" className="text-sm py-1 px-3 border-accent/20 hover:border-accent hover:bg-accent/10 transition-colors">
+                      {skill}
+                    </Badge>
+                  </motion.div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
       </div>
     </section>
   );
